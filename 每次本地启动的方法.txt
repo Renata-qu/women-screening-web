@@ -1,0 +1,5 @@
+1、启动本地 HTTP 服务器：使用 Python 内置的 HTTP 服务器模块运行命令：
+python -m http.server 8080
+这会在端口 8080 上启动一个本地服务器，将该目录作为网站根目录
+
+2、在浏览器中打开 http://localhost:8080

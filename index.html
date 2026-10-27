@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Cancer Screening Program</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <h1>Women's Cancer Screening Program</h1>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-item active">Home</a>
+                    <a href="new-record.html" class="nav-item" id="nav-record">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        New Record
+                    </a>
+                    <a href="analytics.html" class="nav-item" id="nav-analytics">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        Analytics
+                    </a>
+                    <a href="settings.html" class="nav-item" id="nav-settings">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                    <a href="#" class="nav-item logout" id="nav-logout" onclick="handleLogout(); return false;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16,17 21,12 16,7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Logout
+                    </a>
+                    <div class="user-menu">
+                        <span class="user-avatar">HC</span>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Title Section -->
+            <section class="page-header">
+                <div class="page-title">
+                    <h2>Records Overview</h2>
+                    <p class="subtitle">Manage and track women's cancer screening records</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="btn-export">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7,10 12,15 17,10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Export
+                    </button>
+                </div>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="filter-header" id="filter-toggle">
+                    <h3>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"/>
+                        </svg>
+                        Filters
+                    </h3>
+                    <button class="toggle-btn" id="filter-toggle-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="filter-chevron">
+                            <polyline points="6,9 12,15 18,9"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="filter-body" id="filter-body">
+                    <div class="filter-grid">
+                        <div class="filter-group">
+                            <label for="filter-id">Record ID</label>
+                            <input type="text" id="filter-id" placeholder="e.g. RCN-00000001">
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-type">Screening Type</label>
+                            <select id="filter-type">
+                                <option value="">All Types</option>
+                                <option value="cervix">Cervix Cancer Screening</option>
+                                <option value="breast">Breast Cancer Screening</option>
+                                <option value="cervix&breast">Cervix & Breast Cancer Screening</option>
+                                <option value="blank">Blank</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-status">Status</label>
+                            <select id="filter-status">
+                                <option value="">All Status</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-facility">Facility</label>
+                            <select id="filter-facility">
+                                <option value="">All Facilities</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-date-from">Record Creation Date From</label>
+                            <div class="date-input-wrapper">
+                                <input type="date" id="filter-date-from" title="Format: YYYY/MM/DD" placeholder="yyyy/mm/dd">
+                                <span class="date-format-hint">YYYY/MM/DD</span>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-date-to">Record Creation Date To</label>
+                            <div class="date-input-wrapper">
+                                <input type="date" id="filter-date-to" title="Format: YYYY/MM/DD" placeholder="yyyy/mm/dd">
+                                <span class="date-format-hint">YYYY/MM/DD</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filter-actions">
+                        <button class="btn btn-outline" id="btn-reset">Reset</button>
+                        <button class="btn btn-primary" id="btn-apply">Apply Filters</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Records Table Section -->
+            <section class="table-section">
+                <div class="table-header">
+                    <div class="table-info">
+                        <span class="record-count">Showing <strong id="record-count">0</strong> of <strong id="total-count">0</strong> records</span>
+                    </div>
+                    <div class="table-actions">
+                        <div class="search-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input type="text" id="table-search" placeholder="Search records...">
+                        </div>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="records-table" id="records-table">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="id">
+                                    Record ID
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6,9 12,15 18,9"/>
+                                    </svg>
+                                </th>
+                                <th class="sortable" data-sort="type">
+                                    Screening Type
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6,9 12,15 18,9"/>
+                                    </svg>
+                                </th>
+                                <th class="sortable" data-sort="status">
+                                    Status
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6,9 12,15 18,9"/>
+                                    </svg>
+                                </th>
+                                <th class="sortable" data-sort="facility">
+                                    Facility
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6,9 12,15 18,9"/>
+                                    </svg>
+                                </th>
+                                <th class="sortable" data-sort="name">
+                                    Patient Name
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6,9 12,15 18,9"/>
+                                    </svg>
+                                </th>
+                                <th class="sortable" data-sort="updated">
+                                    Last Updated
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6,9 12,15 18,9"/>
+                                    </svg>
+                                </th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Table rows will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <div class="pagination">
+                        <button class="pagination-btn" id="prev-page" disabled>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15,18 9,12 15,6"/>
+                            </svg>
+                            Previous
+                        </button>
+                        <div class="pagination-info">
+                            Page <span id="current-page">1</span> of <span id="total-pages">6</span>
+                        </div>
+                        <button class="pagination-btn" id="next-page">
+                            Next
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9,18 15,12 9,6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Women's Cancer Screening Program. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal-overlay" id="export-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Export Records</h3>
+                <button class="modal-close" id="close-export-modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Export Format</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="export-format" value="csv" checked>
+                            <span class="radio-label">CSV (.csv)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="export-format" value="excel">
+                            <span class="radio-label">Excel (.xlsx)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="export-format" value="pdf">
+                            <span class="radio-label">PDF (.pdf)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Encoding</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="export-encoding" value="utf-8" checked>
+                            <span class="radio-label">UTF-8 (with BOM)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="export-encoding" value="gb18030">
+                            <span class="radio-label">GB18030 (中文)</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="export-encoding" value="iso-8859-1">
+                            <span class="radio-label">ISO-8859-1 (Latin-1)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Export Range</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="export-range" value="current" checked>
+                            <span class="radio-label">Current Page</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="export-range" value="filtered">
+                            <span class="radio-label">Filtered Results</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="export-range" value="all">
+                            <span class="radio-label">All Records</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="export-columns">Sections to Include</label>
+                    <div style="margin-bottom:6px;">
+                        <button type="button" class="btn btn-small" onclick="document.querySelectorAll('#export-columns input[type=checkbox]').forEach(cb=>cb.checked=true)" style="padding:2px 8px;font-size:12px;">Select All</button>
+                        <button type="button" class="btn btn-small" onclick="document.querySelectorAll('#export-columns input[type=checkbox]').forEach(cb=>cb.checked=false)" style="padding:2px 8px;font-size:12px;">Clear All</button>
+                    </div>
+                    <div class="checkbox-grid" id="export-columns">
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="summary" checked>
+                            <span><strong>Summary</strong> (Record ID, Type, Status, etc.)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="patient" checked>
+                            <span><strong>Patient Info</strong> (Name, Gender, Phone, ID, etc.)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="address" checked>
+                            <span><strong>Address</strong> (State, District, Town)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="visit" checked>
+                            <span><strong>Visit</strong> (Date, Time, First Visit)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="medical" checked>
+                            <span><strong>Medical Status</strong> (Pregnant, HIV, etc.)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="cervix" checked>
+                            <span><strong>Cervix Screening</strong> (History, HPV, VIA, Biopsy, Disposition)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="breast" checked>
+                            <span><strong>Breast Screening</strong> (CBE, Ultrasound, Biopsy, Disposition)</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="cancer-followup" checked>
+                            <span><strong>Cancer Follow-Up</strong> (Cervical &amp; Breast Cancer)</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-export">Cancel</button>
+                <button class="btn btn-primary" id="confirm-export">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7,10 12,15 17,10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Export
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Record Detail Modal -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>Record Details</h3>
+                <button class="modal-close" id="close-detail-modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="detail-content">
+                <!-- Detail content will be generated by JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="close-detail">Close</button>
+                <button class="btn btn-primary" id="edit-record">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                    Edit Record
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

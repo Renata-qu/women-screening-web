@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Record - Women's Cancer Screening Program</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Tab Navigation Styles */
+        .tab-navigation {
+            display: flex;
+            gap: 0;
+            margin-bottom: 24px;
+            border-bottom: 2px solid var(--gray-200);
+        }
+        .tab-btn {
+            padding: 12px 24px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tab-btn:hover {
+            color: var(--primary-600);
+            background: var(--primary-50);
+        }
+        .tab-btn.active {
+            color: var(--primary-600);
+            border-bottom-color: var(--primary-600);
+            background: var(--primary-50);
+        }
+        .tab-btn .tab-icon {
+            width: 20px;
+            height: 20px;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sub-section Navigation Styles */
+        .sub-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 16px;
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            margin-bottom: 20px;
+        }
+        .sub-nav-btn {
+            padding: 8px 16px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sub-nav-btn:hover {
+            color: var(--primary-600);
+            border-color: var(--primary-300);
+            background: var(--primary-50);
+        }
+        .sub-nav-btn.active {
+            color: white;
+            background: var(--primary-600);
+            border-color: var(--primary-600);
+        }
+        .sub-nav-btn .nav-icon {
+            width: 16px;
+            height: 16px;
+        }
+        
+        /* Form sections within sub-tabs */
+        .sub-content {
+            display: none;
+        }
+        .sub-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Form Section Styles */
+        .form-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .form-section h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-section h3 svg {
+            color: var(--primary-500);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+        .form-group label .required {
+            color: var(--danger-500);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 14px;
+            font-size: 0.9375rem;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            background: white;
+            color: var(--gray-900);
+            transition: all var(--transition-fast);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px var(--primary-100);
+        }
+        .form-group input:disabled,
+        .form-group select:disabled {
+            background: var(--gray-50);
+            color: var(--gray-500);
+            cursor: not-allowed;
+        }
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 4px;
+        }
+        .radio-item,
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .radio-item input,
+        .checkbox-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-600);
+            cursor: pointer;
+        }
+        .radio-label,
+        .checkbox-item span {
+            font-size: 0.9375rem;
+            color: var(--gray-900);
+        }
+        .form-hint {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            margin-top: 4px;
+        }
+
+        /* Button Bar Styles */
+        .page-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .page-actions .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Cervix Sub-sections */
+        .sub-section {
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .sub-section h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tab-navigation {
+                flex-wrap: wrap;
+            }
+            .tab-btn {
+                flex: 1 1 50%;
+                justify-content: center;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    <h1>Women's Cancer Screening Program</h1>
+                </a>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        Home
+                    </a>
+                    <a href="#" class="nav-item active">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        New Record
+                    </a>
+                    <a href="analytics.html" class="nav-item" id="nav-analytics">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        Analytics
+                    </a>
+                    <a href="settings.html" class="nav-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                    <a href="#" class="nav-item logout" id="nav-logout">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16,17 21,12 16,7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Logout
+                    </a>
+                    <div class="user-menu">
+                        <span class="user-avatar">HC</span>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Title -->
+            <section class="page-header">
+                <div class="page-title">
+                    <h2>New Screening Record</h2>
+                    <p class="subtitle">Complete the questionnaire to create a new screening record</p>
+                </div>
+            </section>
+
+            <!-- Page Action Buttons -->
+            <div class="page-actions">
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="btn-save" onclick="saveForm()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                            <polyline points="17,21 17,13 7,13 7,21"/>
+                            <polyline points="7,3 7,8 15,8"/>
+                        </svg>
+                        Save
+                    </button>
+                    <button class="btn btn-outline" id="btn-exit" onclick="exitForm()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16,17 21,12 16,7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Exit
+                    </button>
+                    <button class="btn btn-success" id="btn-complete" onclick="completeRecord()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20,6 9,17 4,12"/>
+                        </svg>
+                        Complete Record
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="basic">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    Basic
+                </button>
+                <button class="tab-btn" data-tab="cervix">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    Cervix Cancer Screening
+                </button>
+                <button class="tab-btn" data-tab="breast">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    Breast Cancer Screening
+                </button>
+                <button class="tab-btn" data-tab="followup">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    Cancer Follow Up
+                </button>
+            </div>
+
+            <!-- Tab Content: Basic -->
+            <div class="tab-content active" id="tab-basic">
+                <div class="form-section">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        Patient Information
+                    </h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="patient-record-number">Patient Record Number</label>
+                            <input type="text" id="patient-record-number" name="patient-record-number" disabled>
+                            <span class="form-hint">Auto-generated</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country <span class="required">*</span></label>
+                            <select id="country" name="country" required>
+                                <option value="">Select country</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="family-name">Family Name <span class="required">*</span></label>
+                            <input type="text" id="family-name" name="family-name" placeholder="Enter family name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="given-name">Given Name <span class="required">*</span></label>
+                            <input type="text" id="given-name" name="given-name" placeholder="Enter given name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender <span class="required">*</span></label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select gender</option>
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date-of-birth">Date of Birth</label>
+                            <input type="date" id="date-of-birth" name="date-of-birth" placeholder="yyyy/mm/dd">
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" placeholder="Auto-calculated" readonly>
+                            <span class="form-hint">Auto-calculated from date of birth</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone-code">Phone Number <span class="required">*</span></label>
+                            <div style="display: flex; gap: 8px;">
+                                <select id="phone-code" name="phone-code" style="width: 100px;">
+                                    <option value="">--</option>
+                                </select>
+                                <input type="tel" id="phone-number" name="phone-number" placeholder="1234567890" style="flex: 1;" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="id-number">ID Number <span class="required">*</span></label>
+                            <input type="text" id="id-number" name="id-number" placeholder="Medical ID number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="health-facility">Health Facility <span class="required">*</span></label>
+                            <select id="health-facility" name="health-facility" required>
+                                <option value="">Select facility</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-name">Contact Person's Name</label>
+                            <input type="text" id="contact-name" name="contact-name" placeholder="Emergency contact name">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-number">Contact Person's Phone Number</label>
+                            <div style="display: flex; gap: 8px;">
+                                <select id="contact-code" name="contact-code" style="width: 100px;">
+                                    <option value="">--</option>
+                                </select>
+                                <input type="tel" id="contact-number" name="contact-number" placeholder="1234567890" style="flex: 1;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        Address Information
+                    </h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="state">State/Region/Province</label>
+                            <select id="state" name="state">
+                                <option value="">Select state</option>
+                                <option value="beijing">Beijing</option>
+                                <option value="shanghai">Shanghai</option>
+                                <option value="guangdong">Guangdong</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="district">District</label>
+                            <input type="text" id="district" name="district" placeholder="Enter district">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="town">Town/Village/Community</label>
+                            <input type="text" id="town" name="town" placeholder="Enter detailed address">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        Visit Information
+                    </h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>First Visit?</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="first-visit" value="yes">
+                                    <span class="radio-label">Yes</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="first-visit" value="no">
+                                    <span class="radio-label">No</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="visit-date">This Visit Date</label>
+                            <input type="date" id="visit-date" name="visit-date" placeholder="">
+                        </div>
+                        <div class="form-group">
+                            <label for="visit-time">This Visit Time</label>
+                            <input type="time" id="visit-time" name="visit-time">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        Medical Status
+                    </h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Currently Pregnant</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="pregnant" value="yes">
+                                    <span class="radio-label">Yes</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="pregnant" value="no">
+                                    <span class="radio-label">No</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Currently Breastfeeding</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="breastfeeding" value="yes">
+                                    <span class="radio-label">Yes</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="breastfeeding" value="no">
+                                    <span class="radio-label">No</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>HIV Status <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="hiv-status" value="positive">
+                                    <span class="radio-label">Positive+</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="hiv-status" value="negative">
+                                    <span class="radio-label">Negative-</span>
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="hiv-status" value="unknown">
+                                    <span class="radio-label">Unknown</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="hiv-result-date">HIV Result Date</label>
+                            <input type="date" id="hiv-result-date" name="hiv-result-date" placeholder="yyyy/mm/dd">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Cervix Cancer Screening -->
+            <div class="tab-content" id="tab-cervix">
+                <!-- Sub-navigation -->
+                <div class="sub-nav">
+                    <button class="sub-nav-btn active" data-sub="cervix-history">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                        </svg>
+                        Cervix History
+                    </button>
+                    <button class="sub-nav-btn" data-sub="hpv-screening">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        HPV Screening
+                    </button>
+                    <button class="sub-nav-btn" data-sub="via-screening">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a10 10 0 0 1 0 20"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        VIA
+                    </button>
+                    <button class="sub-nav-btn" data-sub="prevent-treatment">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        Prevented Treatment
+                    </button>
+                    <button class="sub-nav-btn" data-sub="cervix-biopsy">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                        </svg>
+                        Cervix Biopsy
+                    </button>
+                    <button class="sub-nav-btn" data-sub="cervix-disposition">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9,11 12,14 22,4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        Cervix Disposition
+                    </button>
+                </div>
+
+                <!-- Sub-content: Cervix History -->
+                <div class="sub-content active" id="sub-cervix-history">
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                            </svg>
+                            Cervix History
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>History of Cervix Cancer in Family?</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-family-history" value="yes">
+                                        <span class="radio-label">Yes</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-family-history" value="no">
+                                        <span class="radio-label">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Is This Your First Screening?</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="first-screening" value="yes">
+                                        <span class="radio-label">Yes</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="first-screening" value="no">
+                                        <span class="radio-label">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Past Screening History (Conditional) -->
+                    <div class="form-section" id="past-screening-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12,6 12,12 16,14"/>
+                            </svg>
+                            Past Screening History
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Screening Was Through (Multiple Selection)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="screening-method" value="hpv-dna">
+                                        <span>HPV DNA Test</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="screening-method" value="via">
+                                        <span>VIA</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="screening-method" value="pap-smear">
+                                        <span>Pap Smear</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Result of Past Screening</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="past-screening-result" value="positive">
+                                        <span class="radio-label">Positive+</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="past-screening-result" value="negative">
+                                        <span class="radio-label">Negative-</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="past-screening-result" value="unknown">
+                                        <span class="radio-label">Unknown</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Treatment History (Conditional) -->
+                    <div class="form-section" id="treatment-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            Treatment History
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Treatment Performed?</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="treatment-performed" value="yes">
+                                        <span class="radio-label">Yes</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="treatment-performed" value="no">
+                                        <span class="radio-label">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group full-width" id="treatment-type-section" style="display: none;">
+                                <label>Type of Treatment Performed (Multiple Selection)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="treatment-type" value="cryotherapy">
+                                        <span>Cryotherapy</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="treatment-type" value="thermo-ablation">
+                                        <span>Thermo-ablation</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="treatment-type" value="leep">
+                                        <span>LEEP</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group" id="last-screening-date-group" style="display: none;">
+                                <label for="last-screening-date">Last Screening Date</label>
+                                <input type="date" id="last-screening-date" name="last-screening-date" placeholder="yyyy/mm/dd">
+                            </div>
+                            <div class="form-group" id="last-treatment-date-group" style="display: none;">
+                                <label for="last-treatment-date">Last Treatment Date</label>
+                                <input type="date" id="last-treatment-date" name="last-treatment-date" placeholder="yyyy/mm/dd">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-content: HPV Screening -->
+                <div class="sub-content" id="sub-hpv-screening">
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            HPV Screening
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="hpv-sample-date">Sample Date</label>
+                                <input type="date" id="hpv-sample-date" name="hpv-sample-date" placeholder="yyyy/mm/dd">
+                            </div>
+                            <div class="form-group">
+                                <label for="hpv-result-date">Result Date</label>
+                                <input type="date" id="hpv-result-date" name="hpv-result-date" placeholder="yyyy/mm/dd">
+                            </div>
+                            <div class="form-group">
+                                <label>Sampling Method</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="hpv-sampling-method" value="provider">
+                                        <span>Provider collected sample</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="hpv-sampling-method" value="self">
+                                        <span>Self collected sample</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="hpv-clinical-info">Other Clinical Information</label>
+                                <textarea id="hpv-clinical-info" name="hpv-clinical-info" rows="3" placeholder="Enter other clinical information"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>HPV Status</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="hpv-status" value="positive">
+                                        <span class="radio-label">Positive+</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="hpv-status" value="negative">
+                                        <span class="radio-label">Negative-</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Type of Positive HPV (Conditional) -->
+                    <div class="form-section" id="hpv-positive-type-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            Type of Positive HPV
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Select Type (Multiple Selection)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="hpv-positive-type" value="hpv16">
+                                        <span>HPV16+</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="hpv-positive-type" value="hpv18">
+                                        <span>HPV18+</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="hpv-positive-type" value="other">
+                                        <span>Other:</span>
+                                    </label>
+                                    <input type="text" id="hpv-positive-type-other" name="hpv-positive-type-other" placeholder="Specify other type" style="margin-left: 8px; width: 200px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HPV Follow Up Calls (Conditional) -->
+                    <div class="form-section" id="hpv-followup-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            HPV Follow Up Calls
+                        </h3>
+                        <div class="form-grid">
+                            <!-- Called on 1 -->
+                            <div class="sub-section">
+                                <h4>Called on 1</h4>
+                                <div class="form-group">
+                                    <label for="hpv-call1-date">Called on Date</label>
+                                    <input type="date" id="hpv-call1-date" name="hpv-call1-date" placeholder="yyyy/mm/dd">
+                                </div>
+                                <div class="form-group">
+                                    <label>Answer Status</label>
+                                    <div class="radio-group">
+                                        <label class="radio-item">
+                                            <input type="radio" name="hpv-call1-status" value="answered-appointment">
+                                            <span class="radio-label">Answered and made Appointment</span>
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="hpv-call1-status" value="no-appointment">
+                                            <span class="radio-label">Answered but no appointment</span>
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="hpv-call1-status" value="no-answers">
+                                            <span class="radio-label">No answers</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="hpv-call1-appointment-date">Appointment Date</label>
+                                    <input type="date" id="hpv-call1-appointment-date" name="hpv-call1-appointment-date" placeholder="yyyy/mm/dd">
+                                </div>
+                            </div>
+
+                            <!-- Called on 2 -->
+                            <div class="sub-section">
+                                <h4>Called on 2</h4>
+                                <div class="form-group">
+                                    <label for="hpv-call2-date">Called on Date</label>
+                                    <input type="date" id="hpv-call2-date" name="hpv-call2-date" placeholder="yyyy/mm/dd">
+                                </div>
+                                <div class="form-group">
+                                    <label>Answer Status</label>
+                                    <div class="radio-group">
+                                        <label class="radio-item">
+                                            <input type="radio" name="hpv-call2-status" value="answered-appointment">
+                                            <span class="radio-label">Answered and made Appointment</span>
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="hpv-call2-status" value="no-appointment">
+                                            <span class="radio-label">Answered but no appointment</span>
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="hpv-call2-status" value="no-answers">
+                                            <span class="radio-label">No answers</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="hpv-call2-appointment-date">Appointment Date</label>
+                                    <input type="date" id="hpv-call2-appointment-date" name="hpv-call2-appointment-date" placeholder="yyyy/mm/dd">
+                                </div>
+                            </div>
+
+                            <!-- Called on 3 -->
+                            <div class="sub-section">
+                                <h4>Called on 3</h4>
+                                <div class="form-group">
+                                    <label for="hpv-call3-date">Called on Date</label>
+                                    <input type="date" id="hpv-call3-date" name="hpv-call3-date" placeholder="yyyy/mm/dd">
+                                </div>
+                                <div class="form-group">
+                                    <label>Answer Status</label>
+                                    <div class="radio-group">
+                                        <label class="radio-item">
+                                            <input type="radio" name="hpv-call3-status" value="answered-appointment">
+                                            <span class="radio-label">Answered and made Appointment</span>
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="hpv-call3-status" value="no-appointment">
+                                            <span class="radio-label">Answered but no appointment</span>
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="hpv-call3-status" value="no-answers">
+                                            <span class="radio-label">No answers</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="hpv-call3-appointment-date">Appointment Date</label>
+                                    <input type="date" id="hpv-call3-appointment-date" name="hpv-call3-appointment-date" placeholder="yyyy/mm/dd">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-content: Prevented Treatment -->
+                <div class="sub-content" id="sub-prevent-treatment">
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            Prevented Treatment
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Treatment Performed?</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="prevent-treatment-performed" value="yes">
+                                        <span class="radio-label">Yes</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="prevent-treatment-performed" value="no">
+                                        <span class="radio-label">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conditional fields for Treatment Performed = Yes -->
+                    <div class="form-section" id="prevent-date-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            Treatment Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="prevent-treatment-date">Date Performed</label>
+                                <input type="date" id="prevent-treatment-date" name="prevent-treatment-date" placeholder="yyyy/mm/dd">
+                            </div>
+                            <div class="form-group">
+                                <label>Perform Treatment</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="prevent-treatment-type" value="thermal">
+                                        <span class="radio-label">Thermal ablation</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="prevent-treatment-type" value="leep">
+                                        <span class="radio-label">LEEP</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-content: Cervix Biopsy -->
+                <div class="sub-content" id="sub-cervix-biopsy">
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                            </svg>
+                            Cervix Biopsy
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Biopsy Performed?</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-biopsy-performed" value="yes">
+                                        <span class="radio-label">Yes</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-biopsy-performed" value="no">
+                                        <span class="radio-label">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conditional fields for Biopsy Performed = Yes -->
+                    <div class="form-section" id="cervix-biopsy-details-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            Biopsy Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="cervix-biopsy-date">Date Performed</label>
+                                <input type="date" id="cervix-biopsy-date" name="cervix-biopsy-date" placeholder="yyyy/mm/dd">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Biopsy Result</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-biopsy-result" value="normal">
+                                        <span class="radio-label">Normal</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-biopsy-result" value="abnormal">
+                                        <span class="radio-label">Abnormal</span>
+                                    </label>
+                                    <!-- Nested options for Abnormal -->
+                                    <div class="nested-options" id="cervix-biopsy-abnormal-options" style="margin-left: 24px; margin-top: 8px; display: none;">
+                                        <div class="checkbox-group">
+                                            <label class="checkbox-item">
+                                                <input type="checkbox" id="cervix-confirmed-cancer" name="cervix-biopsy-confirmed" value="confirmed">
+                                                <span>Confirmed cervical cancer</span>
+                                            </label>
+                                        </div>
+                                        <div style="margin-top: 8px;">
+                                            <input type="text" id="cervix-biopsy-abnormal-detail" name="cervix-biopsy-abnormal-detail" placeholder="Specify abnormal details" style="width: 200px;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-content: Cervix Disposition -->
+                <div class="sub-content" id="sub-cervix-disposition">
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9,11 12,14 22,4"/>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                            </svg>
+                            Cervix Disposition
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Cervix Disposition</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-disposition" value="rescreen">
+                                        <span class="radio-label">Re-screening after one year</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-disposition" value="discharged">
+                                        <span class="radio-label">Discharged</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-disposition" value="followup">
+                                        <span class="radio-label">Follow-up in this health facility</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-disposition" value="referred">
+                                        <span class="radio-label">Referred to:</span>
+                                    </label>
+                                    <input type="text" id="cervix-referred-to" name="cervix-referred-to" placeholder="Specify referral location" style="margin-left: 8px; width: 200px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conditional fields for Referred to -->
+                    <div class="form-section" id="cervix-referral-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            Reason for Referral
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Reason for Referral</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-referral-reason" value="further">
+                                        <span class="radio-label">Further management</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-referral-reason" value="imaging">
+                                        <span class="radio-label">Imaging</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-referral-reason" value="biopsy">
+                                        <span class="radio-label">Biopsy</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="cervix-referral-reason" value="other">
+                                        <span class="radio-label">Other:</span>
+                                    </label>
+                                    <input type="text" id="cervix-referral-reason-other" name="cervix-referral-reason-other" placeholder="Specify other reason" style="margin-left: 8px; width: 200px;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cervix-next-visit">Date of Next Visit</label>
+                                <input type="date" id="cervix-next-visit" name="cervix-next-visit" placeholder="yyyy/mm/dd">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-content: VIA -->
+                <div class="sub-content" id="sub-via-screening">
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 2a10 10 0 0 1 0 20"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            VIA (Visual Inspection with Acetic Acid)
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="via-visit-date">Visit Date</label>
+                                <input type="date" id="via-visit-date" name="via-visit-date" placeholder="yyyy/mm/dd">
+                            </div>
+                            <div class="form-group">
+                                <label>VIA Performed?</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-performed" value="yes">
+                                        <span class="radio-label">Yes</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-performed" value="no">
+                                        <span class="radio-label">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conditional fields for VIA Performed = Yes -->
+                    <div class="form-section" id="via-perform-date-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            VIA Procedure Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="via-perform-date">Perform Date</label>
+                                <input type="date" id="via-perform-date" name="via-perform-date" placeholder="yyyy/mm/dd">
+                            </div>
+                            <div class="form-group">
+                                <label>Type of VIA Performed</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-type" value="triage">
+                                        <span class="radio-label">VIA Triage</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-type" value="screen">
+                                        <span class="radio-label">VIA Screen</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Image Taken?</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-image" value="yes">
+                                        <span class="radio-label">Yes</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-image" value="no">
+                                        <span class="radio-label">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="via-result-date">Result Date</label>
+                                <input type="date" id="via-result-date" name="via-result-date" placeholder="yyyy/mm/dd">
+                            </div>
+                            <div class="form-group">
+                                <label>Result</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-result" value="lesions-less">
+                                        <span class="radio-label">Lesions ≤75%</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-result" value="lesions-more">
+                                        <span class="radio-label">Lesions >75%</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-result" value="negative">
+                                        <span class="radio-label">Negative</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-result" value="suspected-cancer">
+                                        <span class="radio-label">Suspected cervical cancer</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-result" value="indeterminant">
+                                        <span class="radio-label">Indeterminant</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Type of Transformation Zone</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-transformation" value="type1">
+                                        <span class="radio-label">Type 1</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-transformation" value="type2">
+                                        <span class="radio-label">Type 2</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="via-transformation" value="type3">
+                                        <span class="radio-label">Type 3</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Breast Cancer Screening -->
+            <div class="tab-content" id="tab-breast">
+                <!-- Sub-navigation -->
+                <div class="sub-nav">
+                    <button class="sub-nav-btn active" data-sub="breast-screening">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        Breast Screening
+                    </button>
+                    <button class="sub-nav-btn" data-sub="breast-ultrasound">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        Breast Ultrasound
+                    </button>
+                    <button class="sub-nav-btn" data-sub="breast-biopsy">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                        </svg>
+                        Breast Biopsy
+                    </button>
+                    <button class="sub-nav-btn" data-sub="breast-disposition">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9,11 12,14 22,4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        Breast Disposition
+                    </button>
+                </div>
+
+                <!-- Sub-content: Breast Screening (Clinical Breast Examination) -->
+                <div class="sub-content active" id="sub-breast-screening">
+                    <!-- Family History -->
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            Breast Cancer Family History
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>History of Breast Cancer in Family?</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-family-history" value="yes">
+                                        <span class="radio-label">Yes</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-family-history" value="no">
+                                        <span class="radio-label">No</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-family-history" value="unknown">
+                                        <span class="radio-label">Unknown</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clinical Breast Examination -->
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            Clinical Breast Examination
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Clinical Breast Examination</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="cbe-exam" value="normal">
+                                        <span class="radio-label">Normal</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="cbe-exam" value="abnormal">
+                                        <span class="radio-label">Abnormal</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Abnormal Findings (Conditional) -->
+                    <div class="form-section" id="cbe-abnormal-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            Abnormal Findings
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Findings (Check all that apply)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="cbe-breast-pain" name="cbe-findings" value="breast-pain">
+                                        <span>Breast Pain</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="cbe-breast-mass" name="cbe-findings" value="breast-mass">
+                                        <span>Breast Mass</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="cbe-nipple-retraction" name="cbe-findings" value="nipple-retraction">
+                                        <span>Nipple Retraction</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="cbe-nipple-discharge" name="cbe-findings" value="nipple-discharge">
+                                        <span>Nipple Discharge</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="cbe-breast-wound" name="cbe-findings" value="breast-wound">
+                                        <span>Breast Wound</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="cbe-skin-changes" name="cbe-findings" value="skin-changes">
+                                        <span>Skin Changes</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="cbe-other-finding" name="cbe-findings" value="other">
+                                        <span>Other:</span>
+                                    </label>
+                                    <input type="text" id="cbe-other-finding-detail" name="cbe-other-finding-detail" placeholder="Specify other finding" style="margin-left: 8px; width: 200px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Breast Mass Details (Conditional) -->
+                    <div class="form-section" id="cbe-mass-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            Breast Mass Details
+                        </h3>
+                        
+                        <!-- Mass 1 -->
+                        <div class="sub-section">
+                            <h4>Mass 1</h4>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <div class="radio-group">
+                                        <label class="radio-item">
+                                            <input type="radio" name="mass1-location" value="left">
+                                            <span class="radio-label">Left</span>
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="mass1-location" value="right">
+                                            <span class="radio-label">Right</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass1-clock">Position (Clock Face)</label>
+                                    <input type="text" id="mass1-clock" name="mass1-clock" placeholder="e.g., 2 o'clock">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass1-distance">Distance from Nipple (cm)</label>
+                                    <input type="number" id="mass1-distance" name="mass1-distance" placeholder="cm" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass1-size">Size (cm)</label>
+                                    <input type="number" id="mass1-size" name="mass1-size" placeholder="cm" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass1-x">X</label>
+                                    <input type="text" id="mass1-x" name="mass1-x" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mass 2 -->
+                        <div class="sub-section">
+                            <h4>Mass 2</h4>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <div class="radio-group">
+                                        <label class="radio-item">
+                                            <input type="radio" name="mass2-location" value="left">
+                                            <span class="radio-label">Left</span>
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="mass2-location" value="right">
+                                            <span class="radio-label">Right</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass2-clock">Position (Clock Face)</label>
+                                    <input type="text" id="mass2-clock" name="mass2-clock" placeholder="e.g., 3 o'clock">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass2-distance">Distance from Nipple (cm)</label>
+                                    <input type="number" id="mass2-distance" name="mass2-distance" placeholder="cm" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass2-size">Size (cm)</label>
+                                    <input type="number" id="mass2-size" name="mass2-size" placeholder="cm" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass2-x">X</label>
+                                    <input type="text" id="mass2-x" name="mass2-x" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mass 3 -->
+                        <div class="sub-section">
+                            <h4>Mass 3</h4>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <div class="radio-group">
+                                        <label class="radio-item">
+                                            <input type="radio" name="mass3-location" value="left">
+                                            <span class="radio-label">Left</span>
+                                        </label>
+                                        <label class="radio-item">
+                                            <input type="radio" name="mass3-location" value="right">
+                                            <span class="radio-label">Right</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass3-clock">Position (Clock Face)</label>
+                                    <input type="text" id="mass3-clock" name="mass3-clock" placeholder="e.g., 9 o'clock">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass3-distance">Distance from Nipple (cm)</label>
+                                    <input type="number" id="mass3-distance" name="mass3-distance" placeholder="cm" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass3-size">Size (cm)</label>
+                                    <input type="number" id="mass3-size" name="mass3-size" placeholder="cm" step="0.1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mass3-x">X</label>
+                                    <input type="text" id="mass3-x" name="mass3-x" placeholder="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nipple Retraction Details (Conditional) -->
+                    <div class="form-section" id="cbe-nipple-retraction-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            Nipple Retraction Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="nipple-retraction-detail">Details</label>
+                                <textarea id="nipple-retraction-detail" name="nipple-retraction-detail" rows="2" placeholder="Describe nipple retraction details"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nipple Discharge Details (Conditional) -->
+                    <div class="form-section" id="cbe-nipple-discharge-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            Nipple Discharge Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Type</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="nipple-discharge-type" value="blood">
+                                        <span class="radio-label">Blood</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="nipple-discharge-type" value="pus">
+                                        <span class="radio-label">Pus</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="nipple-discharge-type" value="other">
+                                        <span class="radio-label">Other:</span>
+                                    </label>
+                                    <input type="text" id="nipple-discharge-other" name="nipple-discharge-other" placeholder="Specify" style="margin-left: 8px; width: 150px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skin Changes Details (Conditional) -->
+                    <div class="form-section" id="cbe-skin-changes-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            Skin Changes Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Type</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="skin-changes-type" value="peau-dorange">
+                                        <span class="radio-label">Peau d'orange</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="skin-changes-type" value="redness">
+                                        <span class="radio-label">Redness</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lymphadenopathy (Conditional - when abnormal) -->
+                    <div class="form-section" id="cbe-lymphadenopathy-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            Lymphadenopathy
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Cervical</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-cervical" value="left">
+                                        <span class="radio-label">Left</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-cervical" value="right">
+                                        <span class="radio-label">Right</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-cervical" value="bilateral">
+                                        <span class="radio-label">Bilateral</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Supraclavicular</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-supraclavicular" value="left">
+                                        <span class="radio-label">Left</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-supraclavicular" value="right">
+                                        <span class="radio-label">Right</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-supraclavicular" value="bilateral">
+                                        <span class="radio-label">Bilateral</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Infraclavicular</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-infraclavicular" value="left">
+                                        <span class="radio-label">Left</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-infraclavicular" value="right">
+                                        <span class="radio-label">Right</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-infraclavicular" value="bilateral">
+                                        <span class="radio-label">Bilateral</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Axillary</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-axillary" value="left">
+                                        <span class="radio-label">Left</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-axillary" value="right">
+                                        <span class="radio-label">Right</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="lymph-axillary" value="bilateral">
+                                        <span class="radio-label">Bilateral</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clinical Diagnosis (Conditional) -->
+                    <div class="form-section" id="cbe-diagnosis-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                            </svg>
+                            Clinical Diagnosis
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Diagnosis (Check all that apply)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-diagnosis" value="pain-only">
+                                        <span>Breast Pain Only (no mass, skin changes, nipple discharge)</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-diagnosis" value="mastitis">
+                                        <span>Mastitis</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-diagnosis" value="abscess">
+                                        <span>Abscess</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-diagnosis" value="eczema">
+                                        <span>Eczema</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-diagnosis" value="breast-mass">
+                                        <span>Breast Mass</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-diagnosis" value="other">
+                                        <span>Other:</span>
+                                    </label>
+                                    <input type="text" id="cbe-diagnosis-other" name="cbe-diagnosis-other" placeholder="Specify" style="margin-left: 8px; width: 150px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Breast Management (Conditional) -->
+                    <div class="form-section" id="cbe-management-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            Breast Management
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Management Plan (Check all that apply)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-management" value="none">
+                                        <span>None</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-management" value="dressing">
+                                        <span>Dressing</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-management" value="aspiration">
+                                        <span>Aspiration of Cyst</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-management" value="drainage">
+                                        <span>Drainage of Abscess</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="cbe-management" value="biopsy">
+                                        <span>Biopsy</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Sub-content: Breast Ultrasound -->
+                <div class="sub-content" id="sub-breast-ultrasound">
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            Breast Ultrasound
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Ultrasound Performed?</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-ultrasound-performed" value="yes">
+                                        <span class="radio-label">Yes</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-ultrasound-performed" value="no">
+                                        <span class="radio-label">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ultrasound Details (Conditional) -->
+                    <div class="form-section" id="breast-ultrasound-details-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            Ultrasound Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="breast-ultrasound-date">Date Performed</label>
+                                <input type="date" id="breast-ultrasound-date" name="breast-ultrasound-date" placeholder="yyyy/mm/dd">
+                            </div>
+                            <div class="form-group">
+                                <label for="breast-ultrasound-cortical">Maximum Cortical Thickness (mm)</label>
+                                <input type="number" id="breast-ultrasound-cortical" name="breast-ultrasound-cortical" placeholder="mm" step="0.1">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Radiologic Diagnosis (Check all that apply)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="breast-us-normal" name="breast-us-diagnosis" value="normal">
+                                        <span>Negative Ultrasound - Normal breast or axilla</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="breast-us-mass" name="breast-us-diagnosis" value="breast-mass">
+                                        <span>Breast Mass</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="breast-us-axillary" name="breast-us-diagnosis" value="axillary-mass">
+                                        <span>Axillary Mass</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" id="breast-us-other" name="breast-us-diagnosis" value="other">
+                                        <span>Other:</span>
+                                    </label>
+                                    <input type="text" id="breast-us-other-detail" name="breast-us-other-detail" placeholder="Specify" style="margin-left: 8px; width: 150px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Breast Mass for Ultrasound (Conditional) -->
+                    <div class="form-section" id="breast-us-mass-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            Breast Mass Ultrasound Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Which Mass? (Check all that apply)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="breast-us-mass-select" value="mass1">
+                                        <span>Mass 1</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="breast-us-mass-select" value="mass2">
+                                        <span>Mass 2</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="breast-us-mass-select" value="mass3">
+                                        <span>Mass 3</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Sub-content: Breast Biopsy -->
+                <div class="sub-content" id="sub-breast-biopsy">
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                            </svg>
+                            Breast Biopsy
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Biopsy Performed?</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-biopsy-performed" value="yes">
+                                        <span class="radio-label">Yes</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-biopsy-performed" value="no">
+                                        <span class="radio-label">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biopsy Details (Conditional) -->
+                    <div class="form-section" id="breast-biopsy-details-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            Biopsy Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="breast-biopsy-date">Date Performed</label>
+                                <input type="date" id="breast-biopsy-date" name="breast-biopsy-date" placeholder="yyyy/mm/dd">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Biopsy Result</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-biopsy-result" value="normal">
+                                        <span class="radio-label">Normal</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-biopsy-result" value="abnormal">
+                                        <span class="radio-label">Abnormal</span>
+                                    </label>
+                                </div>
+                                <!-- Nested options for Abnormal -->
+                                <div class="nested-options" id="breast-biopsy-abnormal-options" style="margin-left: 24px; margin-top: 8px; display: none;">
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" id="breast-confirmed-cancer" name="breast-biopsy-confirmed" value="confirmed">
+                                            <span>Confirmed Breast Cancer</span>
+                                        </label>
+                                    </div>
+                                    <div style="margin-top: 8px;">
+                                        <input type="text" id="breast-biopsy-abnormal-detail" name="breast-biopsy-abnormal-detail" placeholder="Specify abnormal details" style="width: 200px;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-content: Breast Disposition -->
+                <div class="sub-content" id="sub-breast-disposition">
+                    <div class="form-section">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9,11 12,14 22,4"/>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                            </svg>
+                            Breast Disposition
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Disposition</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-disposition" value="rescreen">
+                                        <span class="radio-label">Re-screening after one year</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-disposition" value="discharged">
+                                        <span class="radio-label">Discharged</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-disposition" value="followup">
+                                        <span class="radio-label">Follow-up in this health facility</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-disposition" value="referred">
+                                        <span class="radio-label">Referred to:</span>
+                                    </label>
+                                    <input type="text" id="breast-referred-to" name="breast-referred-to" placeholder="Specify referral location" style="margin-left: 8px; width: 200px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Referral Details (Conditional) -->
+                    <div class="form-section" id="breast-referral-section" style="display: none;">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                            </svg>
+                            Referral Details
+                        </h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Reason for Referral</label>
+                                <div class="radio-group">
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-referral-reason" value="management">
+                                        <span class="radio-label">Further management</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-referral-reason" value="imaging">
+                                        <span class="radio-label">Imaging</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-referral-reason" value="biopsy">
+                                        <span class="radio-label">Biopsy</span>
+                                    </label>
+                                    <label class="radio-item">
+                                        <input type="radio" name="breast-referral-reason" value="other">
+                                        <span class="radio-label">Other:</span>
+                                    </label>
+                                    <input type="text" id="breast-referral-reason-other" name="breast-referral-reason-other" placeholder="Specify reason" style="margin-left: 8px; width: 150px;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="breast-next-visit">Date of Next Visit</label>
+                                <input type="date" id="breast-next-visit" name="breast-next-visit" placeholder="">
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- Tab Content: Cancer Follow Up -->
+            <div class="tab-content" id="tab-followup">
+                <div class="form-section">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                        Cancer Follow Up
+                    </h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cancer-consultation-date">Cancer Consultation Date</label>
+                            <input type="date" id="cancer-consultation-date" name="cancer-consultation-date" placeholder="yyyy/mm/dd">
+                        </div>
+                        <div class="form-group">
+                            <label for="cancer-diagnosis-date">Cancer Diagnosis Date</label>
+                            <input type="date" id="cancer-diagnosis-date" name="cancer-diagnosis-date" placeholder="yyyy/mm/dd">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Cancer Site</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="cancer-site-cervix" name="cancer-site" value="cervix">
+                                    <span>Cervix</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="cancer-site-breast" name="cancer-site" value="breast">
+                                    <span>Breast</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cervical Cancer Section (Conditional - only when Cervix is selected) -->
+                <div class="form-section" id="cervical-cancer-section" style="display: none;">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                        Cervical Cancer Details
+                    </h3>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="cervical-cancer-diagnosis">Cervical Cancer Diagnosis Result</label>
+                            <textarea id="cervical-cancer-diagnosis" name="cervical-cancer-diagnosis" rows="2" placeholder="Enter cervical cancer diagnosis details"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="cervical-treatment-start-date">Cervical Cancer Treatment Start Date</label>
+                            <input type="date" id="cervical-treatment-start-date" name="cervical-treatment-start-date" placeholder="">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Cervical Cancer Treatment Type</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="cervical-treatment-radiation" name="cervical-treatment-type" value="radiation">
+                                    <span>Radiation therapy</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="cervical-treatment-chemotherapy" name="cervical-treatment-type" value="chemotherapy">
+                                    <span>Chemotherapy</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="cervical-treatment-surgery" name="cervical-treatment-type" value="surgery">
+                                    <span>Surgery</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="cervical-treatment-targeted" name="cervical-treatment-type" value="targeted">
+                                    <span>Targeted therapy</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="cervical-treatment-other-cb" name="cervical-treatment-type" value="other">
+                                    <span>Other:</span>
+                                </label>
+                                <input type="text" id="cervical-treatment-other" name="cervical-treatment-other" placeholder="Specify other treatment" style="margin-left: 8px; width: 200px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breast Cancer Section (Conditional - only when Breast is selected) -->
+                <div class="form-section" id="breast-cancer-section" style="display: none;">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                        </svg>
+                        Breast Cancer Details
+                    </h3>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="breast-cancer-diagnosis">Breast Cancer Diagnosis Result</label>
+                            <textarea id="breast-cancer-diagnosis" name="breast-cancer-diagnosis" rows="2" placeholder="Enter breast cancer diagnosis details"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="breast-treatment-start-date">Breast Cancer Treatment Start Date</label>
+                            <input type="date" id="breast-treatment-start-date" name="breast-treatment-start-date" placeholder="yyyy/mm/dd">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Breast Cancer Treatment Type</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="breast-treatment-radiation" name="breast-treatment-type" value="radiation">
+                                    <span>Radiation therapy</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="breast-treatment-chemotherapy" name="breast-treatment-type" value="chemotherapy">
+                                    <span>Chemotherapy</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="breast-treatment-surgery" name="breast-treatment-type" value="surgery">
+                                    <span>Surgery</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="breast-treatment-targeted" name="breast-treatment-type" value="targeted">
+                                    <span>Targeted therapy</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="breast-treatment-other-cb" name="breast-treatment-type" value="other">
+                                    <span>Other:</span>
+                                </label>
+                                <input type="text" id="breast-treatment-other" name="breast-treatment-other" placeholder="Specify other treatment" style="margin-left: 8px; width: 200px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Women's Cancer Screening Program &copy; 2026. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for success/error -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="message-modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Notification</h3>
+                <button class="modal-close" id="modal-close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message">Message here.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="modal-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="new-record.js"></script>
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" title="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="18,15 12,9 6,15"/>
+        </svg>
+    </button>
+</body>
+</html>

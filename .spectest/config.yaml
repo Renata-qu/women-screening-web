@@ -1,0 +1,47 @@
+# SpecTest 项目配置文件
+# 修改后立即生效，无需重启
+
+# LLM 配置
+llm:
+  provider: deepseek           # openai / anthropic / deepseek / local
+  model: deepseek-chat         # deepseek-chat / deepseek-reasoner
+  temperature: 0.1
+  max_tokens: 4096
+  api_key: ""                  # 留空则从环境变量 SPECTEST_API_KEY 或 DEEPSEEK_API_KEY 读取
+  base_url: https://api.deepseek.com/v1
+
+# 测试目标
+target:
+  url: http://localhost:8080       # 测试的 Web 应用地址
+  browser: chromium                 # chromium / firefox / webkit
+  headless: false                   # 是否无头模式
+  timeout: 30000                    # 默认超时(ms)
+  viewport:
+    width: 1920
+    height: 1080
+
+# 执行配置
+execution:
+  retry: 3                         # 失败重试次数
+  parallel: 1                      # 并行度
+  flaky_threshold: 2               # flaky 判定阈值（连续失败/成功交替次数）
+
+# 缓存配置
+cache:
+  enabled: true
+  ttl_days: 7                      # LLM 响应缓存有效期(天)
+
+# 质量门禁
+quality_gate:
+  structural_check: true           # 结构完整性检查
+  semantic_check: true             # 语义一致性检查
+  coverage_check: true             # 覆盖率检查
+  health_check: true               # 执行健康度检查
+  min_pass_rate: 80                # 最低通过率(%)
+  min_coverage: 70                 # 最低覆盖率(%)
+
+# 产物配置
+artifacts:
+  format: json                     # json / yaml
+  pretty_print: true
+  include_trace: true              # 是否生成追溯数据
